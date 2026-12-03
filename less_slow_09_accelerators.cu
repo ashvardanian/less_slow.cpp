@@ -1,10 +1,10 @@
 /**
  *  @brief Low-level CUDA kernels for building a performance-first mindset.
- *  @file less_slow.cuh
+ *  @file less_slow_09_accelerators.cu
  *  @author Ash Vardanian
  *
- *  The contents of this file complement the contents of the `less_slow.cpp`
- *  file with GPGPU kernels showcasing:
+ *  The contents of this file complement the numbered CPU chapters with GPGPU
+ *  kernels showcasing:
  *
  *  - How to use Tensor Cores for matrix multiplications?
  *    What's the difference between `mma` and `wgmma` on Hopper?
@@ -19,8 +19,8 @@
  *  To compile this file, dump the SASS code, and check for Tensor Cores
  *  usage on Volta SM70 GPUs, use the following commands:
  *
- *  $ nvcc -arch=sm_90a -Xptxas -v -lineinfo -ptx -o less_slow_from_cu.ptx less_slow.cu
- *  $ nvcc -arch=sm_90a -Xptxas -v -lineinfo -cubin -o less_slow_from_cu.cubin less_slow.cu
+ *  $ nvcc -arch=sm_90a -Xptxas -v -lineinfo -ptx -o less_slow_from_cu.ptx less_slow_09_accelerators.cu
+ *  $ nvcc -arch=sm_90a -Xptxas -v -lineinfo -cubin -o less_slow_from_cu.cubin less_slow_09_accelerators.cu
  *  $ cuobjdump -sass less_slow_from_cu.cubin | grep -i mma
  *
  *  Assuming how aggressively NVCC unrolls loops and the number of kernels in

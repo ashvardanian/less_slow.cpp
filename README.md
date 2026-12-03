@@ -39,11 +39,28 @@ Some of the highlights include:
 - __How coding FPGA differs from GPU__ and what is High-Level Synthesis, Verilog, and VHDL? 🔜 #36
 - __What are Encrypted Enclaves__ and what's the latency of Intel SGX, AMD SEV, and ARM Realm? 🔜 #31
 
-To read, jump to the [`less_slow.cpp` source file](https://github.com/ashvardanian/less_slow.cpp/blob/main/less_slow.cpp) and read the code snippets and comments.
-Keep in mind, that most modern IDEs have a navigation bar to help you view and jump between `#pragma region` sections.
-Follow the instructions below to run the code in your environment and compare it to the comments as you read through the source.
+## Chapter Map
 
-## Running the Benchmarks
+The numbered chapters are ordered from the silicon outward and share their numbering with the Rust and Python editions.
+
+| Chapter                                           | Topics                                                                 |
+| ------------------------------------------------- | ---------------------------------------------------------------------- |
+| [01. Basics](less_slow_01_basics.cpp)             | Randomness, recursion, branch prediction, and parallel sorting         |
+| [02. Numerics](less_slow_02_numerics.cpp)         | Floating-point accuracy, SIMD, and matrix multiplication               |
+| [03. Memory](less_slow_03_memory.cpp)             | Memory layout, caches, and gather and scatter operations               |
+| [04. Structures](less_slow_04_structures.cpp)     | Associative containers, JSON, and regular expressions                  |
+| [05. Abstractions](less_slow_05_abstractions.cpp) | Ranges, virtual dispatch, coroutines, and senders                      |
+| [06. Errors](less_slow_06_errors.cpp)             | Exceptions, error codes, algebraic data types, and logging             |
+| [07. Reflection](less_slow_07_reflection.cpp)     | Direct member access, compile-time constraints, field lookup, and RTTI |
+| [08. Parallelism](less_slow_08_parallelism.cpp)   | Worker startup, pool dispatch, buffer sharing, and atomic contention   |
+| [09. Accelerators](less_slow_09_accelerators.cu)  | CUDA kernels and GPU matrix multiplication                             |
+| [10. Networking](less_slow_10_networking.cpp)     | POSIX sockets, ASIO, and Linux io_uring                                |
+
+The chapters register with Google Benchmark and share [`less_slow.hpp`](less_slow.hpp) and the [benchmark runner](less_slow_main.cpp).
+The project also includes hand-written x86-64 and AArch64 assembly and PTX kernels for Volta, Ampere, and Hopper.
+The `#pragma region` sections let you jump between topics in an IDE.
+
+## Run Benchmarks
 
 The project aims to be compatible with GCC, Clang, and MSVC compilers on Linux, MacOS, and Windows.
 That said, to cover the broadest functionality, using GCC on Linux is recommended:
@@ -132,23 +149,6 @@ Alternatively, use the Linux `perf` tool for performance counter collection:
 sudo perf stat taskset 0xEFFFEFFFEFFFEFFFEFFFEFFFEFFFEFFF build_release/less_slow --benchmark_enable_random_interleaving=true --benchmark_filter=super_sort
 ```
 
-## Project Structure
-
-The primary file of this repository is clearly the `less_slow.cpp` C++ file with CPU-side code.
-Several other files for different hardware-specific optimizations are created:
-
-```sh
-$ tree .
-.
-├── CMakeLists.txt          # Build & assembly instructions for all files
-├── less_slow.cpp           # Primary CPU-side benchmarking code with the majority of examples
-├── less_slow_amd64.S       # Hand-written Assembly kernels for 64-bit x86 CPUs
-├── less_slow_aarch64.S     # Hand-written Assembly kernels for 64-bit Arm CPUs
-├── less_slow.cu            # CUDA C++ examples for parallel algorithms for Nvidia GPUs
-├── less_slow_sm70.ptx      # Hand-written PTX IR kernels for Nvidia Volta GPUs
-└── less_slow_sm90a.ptx     # Hand-written PTX IR kernels for Nvidia Hopper GPUs
-```
-
 ## Memes and References
 
 Educational content without memes?!
@@ -190,17 +190,3 @@ If you write a lot of benchmarks and avoid going to the full [User Guide](https:
 - `->Unit(kMicrosecond)` - Set time unit for reporting
 - `->UseRealTime()` - Measure real time instead of CPU time
 - `->UseManualTime()` - To feed custom timings for GPU and IO benchmarks
-
-## Citation
-
-If this repository helps your research, teaching, or product, please cite it:
-
-```bibtex
-@software{Vardanian_less_slow_cpp,
-  author = {Vardanian, Ash},
-  title = {{less_slow.cpp: Measuring the Real Cost of Abstractions in C++, CUDA, PTX and Assembly}},
-  doi = {10.5281/zenodo.21612056},
-  url = {https://github.com/ashvardanian/less_slow.cpp},
-  license = {Apache-2.0}
-}
-```

@@ -340,7 +340,27 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(LibEigenEigen)
 
 # Main Executable
-add_executable(less_slow less_slow.cpp)
+# The benchmarks are split into numbered chapter translation units, linked
+# into one binary. Google Benchmark registers through static initialization,
+# so no harness change is needed — but registration order now follows this
+# list rather than file order.
+set(LESS_SLOW_CHAPTERS
+    less_slow_01_basics.cpp
+    less_slow_02_numerics.cpp
+    less_slow_03_memory.cpp
+    less_slow_04_structures.cpp
+    less_slow_05_abstractions.cpp
+    less_slow_06_errors.cpp
+    less_slow_07_reflection.cpp
+    less_slow_08_parallelism.cpp)
+
+# Chapter 10 covers POSIX sockets and ASIO on Unix, with Linux-only io_uring
+# guarded inside the file; Windows leaves the translation unit out.
+if (UNIX)
+    list(APPEND LESS_SLOW_CHAPTERS less_slow_10_networking.cpp)
+endif ()
+
+add_executable(less_slow less_slow_main.cpp ${LESS_SLOW_CHAPTERS})
 set_target_properties(less_slow PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # Conditionally add the assembly file(s)
@@ -474,7 +494,7 @@ endif ()
 if (USE_NVIDIA_CCCL)
     # For CUB/Thrust, rely on CUDA Toolkit's bundled versions These are automatically included when you include the CUDA
     # Toolkit directories.
-    target_sources(less_slow PRIVATE less_slow.cu)
+    target_sources(less_slow PRIVATE less_slow_09_accelerators.cu)
     target_include_directories(less_slow PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
     target_link_libraries(less_slow PRIVATE CUDA::cudart CUDA::cublas CUDA::cuda_driver)
     # target_link_libraries(less_slow PRIVATE nvidia::cutlass::cutlass)

@@ -18,7 +18,7 @@ case "$subject" in
         core=${version%%-*}
         stale=""
         [ "$(git show :VERSION 2> /dev/null)" = "$version" ] || stale="$stale VERSION"
-        git show :CMakeLists.txt 2> /dev/null | grep -qE "^[[:space:]]+VERSION $core$" || stale="$stale CMakeLists.txt"
+        git show :CMakeLists.txt 2> /dev/null | grep -qE "^[[:space:]]+VERSION ${core//./\\.}$" || stale="$stale CMakeLists.txt"
         if [ -n "$stale" ]; then
             echo "commit-msg: these staged files don't carry $version:$stale" >&2
             exit 1
