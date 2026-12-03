@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-#
-# less_slow.cpp pre-commit hook.
 
 set -u
 
-# CITATION.cff cites the concept DOI, which spans every release, so it never carries a version.
+# Omit the version so GitHub offers the same citation for every release.
 if git show :CITATION.cff 2> /dev/null | grep -q '^version:'; then
-    echo "pre-commit: CITATION.cff carries no version; the concept DOI spans every release." >&2
+    echo "pre-commit: CITATION.cff must omit the version." >&2
     exit 1
 fi
